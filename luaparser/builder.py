@@ -518,7 +518,6 @@ class Builder:
         self.save()
         if self.next_is_rc(Tokens.RETURN):
             t: Token = self._LT
-            expr_list = self.parse_expr_list()  # optional
             # consume optional token
             if self.next_is(Tokens.SEMCOL):
                 self.next_is_rc(Tokens.SEMCOL)
