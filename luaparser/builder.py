@@ -418,10 +418,6 @@ class Builder:
     def get_inline_comment(self) -> Comment or None:
         if self.comments:
             c = self.comments.pop(0)
-            if c is None:
-                return None
-            else:
-                return c
         return None
 
     def has_newline_before(self) -> bool:
