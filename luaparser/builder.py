@@ -419,9 +419,9 @@ class Builder:
         if self.comments:
             c = self.comments.pop(0)
             if c is None:
-                return None
-            else:
                 return c
+            else:
+                return None
         return None
 
     def has_newline_before(self) -> bool:
