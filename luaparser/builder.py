@@ -272,11 +272,9 @@ class Builder:
     ) -> Optional[Token]:
         token = self._stream.LT(1)
         tok_type: int = token.type
-        self._right_index = self._stream.index
 
         if tok_type == type_to_seek:
             self.text = token.text
-            self.type = tok_type
             self._stream.consume()
             self._hidden_handled = False
             if hidden_right:
