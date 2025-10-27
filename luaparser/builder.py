@@ -882,13 +882,6 @@ class Builder:
 
     def parse_else_stat(self) -> Block or bool:
         self.save()
-        if self.next_is(Tokens.ELSETOK):
-            if self.next_is_rc(Tokens.ELSETOK, False):
-                self.handle_hidden_right()
-                body = self.parse_block()
-                if body:
-                    self.success()
-                    return body
         return self.failure()
 
     def parse_for_stat(self) -> Fornum or Forin or bool:
