@@ -355,7 +355,7 @@ class Builder:
                         )
                     elif t.type == Tokens.NEWLINE:
                         # append n time a None value (indicate newline)
-                        self.comments += t.text.count("\n") * [None]
+                        self.comments += [None] * t.text.count("\n")
 
         self._hidden_handled = True
 
