@@ -535,6 +535,8 @@ class Builder:
             if self.next_is_rc(Tokens.ASSIGN):
                 values = self.parse_expr_list()
                 if values:
+                    self.abort()
+                else:
                     self.success()
                     return Assign(
                         targets,
@@ -542,8 +544,6 @@ class Builder:
                         first_token=t,
                         last_token=self._LT,
                     )
-                else:
-                    self.abort()
 
         return self.failure()
 
