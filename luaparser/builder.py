@@ -1485,26 +1485,6 @@ class Builder:
         field, _ = self.parse_field()
         if field:
             field_list.append(field)
-            while True:
-                self.save()
-                if self.next_in_rc([Tokens.COMMA, Tokens.SEMCOL]):
-                    inline_com = self.get_inline_comment()
-                    if inline_com:
-                        field.comments.append(inline_com)
-                    prev_field = field
-                    field, remaining_comments = self.parse_field()
-                    if field:
-                        field_list.append(field)
-                        self.success()
-                    else:
-                        prev_field.comments.extend(remaining_comments)
-                        self.success()
-                        self.success()
-                        return field_list
-                else:
-                    field.comments.extend(self.get_comments())
-                    self.failure()
-                    break
             self.parse_field_sep()
             self.success()
             return field_list
