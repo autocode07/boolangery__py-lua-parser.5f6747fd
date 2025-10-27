@@ -870,6 +870,7 @@ class Builder:
     def parse_elseif_stat(self) -> ElseIf or bool:
         self.save()
         if self.next_is_rc(Tokens.ELSEIF):
+            self._expected = []
             test = self.parse_expr()
             if test:
                 if self.next_is_rc(Tokens.THEN, False):
@@ -877,7 +878,8 @@ class Builder:
                     body = self.parse_block()
                     if body:
                         self.success()
-                        return ElseIf(test, body, None)  # orelse will be set in parent
+                        return ElseIf(test, body, None)
+            self.abort()
         return self.failure()
 
     def parse_else_stat(self) -> Block or bool:
